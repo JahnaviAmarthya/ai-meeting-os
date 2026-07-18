@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(124, 58, 237, 0.10), transparent 60%),
+      radial-gradient(900px 500px at 90% 0%, rgba(124, 58, 237, 0.06), transparent 55%),
+      #0B0F19;
+    min-height: 100vh;
+  }
+  ::selection {
+    background: rgba(124, 58, 237, 0.35);
+  }
+  /* Thin, dark, unobtrusive scrollbars */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #2A3548; border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #384258; }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-border-subtle rounded-2xl shadow-card;
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent-gradient
+           px-5 py-2.5 text-sm font-semibold text-white shadow-glow
+           transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-border-subtle
+           bg-white/[0.02] px-5 py-2.5 text-sm font-medium text-text-primary
+           transition-colors duration-150 hover:bg-white/[0.05]
+           focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-border-subtle bg-bg-secondary/60 px-4 py-2.5 text-sm text-text-primary
+           placeholder:text-text-secondary/70 outline-none transition-colors
+           focus:border-accent focus:ring-1 focus:ring-accent;
+  }
+}
